@@ -5,12 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Nova — Advanced Single Page Website</title>
 
-<!-- PWA Meta Tags -->
 <meta name="theme-color" content="#6c5ce7" />
 <meta name="description" content="Nova — Advanced single page website with PWA support" />
 <link rel="manifest" id="manifestLink" />
 
-<!-- Font Awesome 6 (CDN) -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
 
 <style>
@@ -48,6 +46,61 @@
   a { text-decoration: none; color: inherit; }
   img { max-width: 100%; display: block; }
   button { font-family: inherit; cursor: pointer; border: none; }
+
+  /* =====================================================
+     7-COLOR GLOW + SHINE EFFECT FOR ALL ICONS
+  ===================================================== */
+  @keyframes rainbowGlow {
+    0%   { filter: drop-shadow(0 0 4px #ff004c) drop-shadow(0 0 10px #ff004c); color: #ff004c; }
+    14%  { filter: drop-shadow(0 0 4px #ff8c00) drop-shadow(0 0 10px #ff8c00); color: #ff8c00; }
+    28%  { filter: drop-shadow(0 0 4px #ffe600) drop-shadow(0 0 10px #ffe600); color: #ffe600; }
+    42%  { filter: drop-shadow(0 0 4px #00e676) drop-shadow(0 0 10px #00e676); color: #00e676; }
+    57%  { filter: drop-shadow(0 0 4px #00b0ff) drop-shadow(0 0 10px #00b0ff); color: #00b0ff; }
+    71%  { filter: drop-shadow(0 0 4px #3d5afe) drop-shadow(0 0 10px #3d5afe); color: #3d5afe; }
+    85%  { filter: drop-shadow(0 0 4px #d500f9) drop-shadow(0 0 10px #d500f9); color: #d500f9; }
+    100% { filter: drop-shadow(0 0 4px #ff004c) drop-shadow(0 0 10px #ff004c); color: #ff004c; }
+  }
+
+  /* Shine sweep */
+  @keyframes shineSweep {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Apply glow animation to EVERY Font Awesome icon */
+  i.fa-solid, i.fa-regular, i.fa-brands, .fa-solid, .fa-regular, .fa-brands {
+    animation: rainbowGlow 4s linear infinite;
+    display: inline-block;
+    transition: transform .25s;
+  }
+
+  /* Shine effect on icon containers */
+  .ico, .logo span, .icon-btn, .badge i, .contact-info li i {
+    position: relative;
+    overflow: hidden;
+  }
+  .ico::after,
+  .logo span::after,
+  .icon-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      110deg,
+      transparent 25%,
+      rgba(255,255,255,.55) 50%,
+      transparent 75%
+    );
+    background-size: 200% 100%;
+    animation: shineSweep 2.8s linear infinite;
+    pointer-events: none;
+  }
+
+  /* Slight pause on hover for readability */
+  i.fa-solid:hover, i.fa-regular:hover {
+    animation-duration: 1.2s;
+    transform: scale(1.15);
+  }
 
   /* ---------- LAYOUT ---------- */
   .container { width: min(1150px, 92%); margin-inline: auto; }
@@ -179,7 +232,7 @@
   .price-card .amount span { font-size: .95rem; color: var(--muted); font-weight: 500; }
   .price-card ul { list-style: none; margin: 22px 0; text-align: left; flex: 1; }
   .price-card li { padding: 8px 0; color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
-  .price-card li i { color: var(--primary); font-size: .8rem; }
+  .price-card li i { font-size: .8rem; }
 
   /* ---------- TESTIMONIALS ---------- */
   .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -203,7 +256,6 @@
   .contact-info p { color: var(--muted); margin-bottom: 24px; }
   .contact-info ul { list-style: none; }
   .contact-info li { margin-bottom: 12px; color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
-  .contact-info li i { color: var(--primary); }
   .contact-info li strong { color: var(--text); }
   form { display: flex; flex-direction: column; gap: 14px; }
   input, textarea {
@@ -298,7 +350,7 @@
     <div class="hero-stats">
       <div><strong>12K+</strong><small>Happy Users</small></div>
       <div><strong>99.9%</strong><small>Uptime</small></div>
-      <div><strong>4.9<i class="fa-solid fa-star" style="font-size:.9rem;color:#facc15"></i></strong><small>Avg Rating</small></div>
+      <div><strong>4.9<i class="fa-solid fa-star" style="font-size:.9rem"></i></strong><small>Avg Rating</small></div>
       <div><strong>24/7</strong><small>Support</small></div>
     </div>
   </div>
@@ -375,7 +427,9 @@
           <li><i class="fa-solid fa-check"></i> Priority Support</li>
           <li><i class="fa-solid fa-check"></i> Custom Domain</li>
         </ul>
-        <button class="btn btn-primary">Choose Pro</button>
+        <button class="btn btn-primary" id="chooseProBtn">
+          <i class="fa-brands fa-whatsapp"></i> Choose Pro
+        </button>
       </div>
       <div class="price-card reveal">
         <h3>Business</h3>
@@ -435,7 +489,7 @@
         <p>Koi sawal ya project idea hai? Form fill karein, hum 24 hours mein reply karenge.</p>
         <ul>
           <li><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> hello@nova.com</li>
-          <li><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> +92 300 1234567</li>
+          <li><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> +92 349 2434803</li>
           <li><i class="fa-solid fa-location-dot"></i> <strong>Location:</strong> Lahore, Pakistan</li>
         </ul>
       </div>
@@ -453,7 +507,7 @@
 <!-- ================= FOOTER ================= -->
 <footer>
   <div class="container">
-    © 2025 Nova — Built with pure HTML, CSS & JS. <i class="fa-solid fa-heart" style="color:#ef4444"></i>
+    © Nova — Built with pure HTML, CSS & JS. <i class="fa-solid fa-heart"></i>
   </div>
 </footer>
 
@@ -488,7 +542,7 @@ navLinks.querySelectorAll('a').forEach(a =>
 );
 
 /* =====================================================
-   3. SCROLL REVEAL ANIMATION
+   3. SCROLL REVEAL
 ===================================================== */
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
@@ -498,7 +552,6 @@ const observer = new IntersectionObserver((entries) => {
     }
   });
 }, { threshold: 0.15 });
-
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 /* =====================================================
@@ -506,7 +559,6 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 ===================================================== */
 const form = document.getElementById('contactForm');
 const formMsg = document.getElementById('formMsg');
-
 form.addEventListener('submit', (e) => {
   e.preventDefault();
   formMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message send ho gaya! Hum jald reply karenge.';
@@ -536,24 +588,34 @@ window.addEventListener('scroll', () => {
 });
 
 /* =====================================================
-   7. PWA — INLINE MANIFEST + ICON (SINGLE FILE)
+   7. CHOOSE PRO → OPEN WHATSAPP
 ===================================================== */
-/* Generate a 512x512 PNG icon dynamically using Canvas
-   and convert it to a data URL — no external file needed */
+const whatsappNumber = '923492434803'; // 03492434803 → international format
+const chooseProBtn = document.getElementById('chooseProBtn');
+
+chooseProBtn.addEventListener('click', () => {
+  const message = encodeURIComponent(
+    'Assalam-o-Alaikum! Mujhe Nova Pro plan ($19/month) choose karna hai. Please details bhejein.'
+  );
+  const whatsappURL = `https://wa.me/${whatsappNumber}?text=${message}`;
+  window.open(whatsappURL, '_blank');
+});
+
+/* =====================================================
+   8. PWA — INLINE MANIFEST + ICON
+===================================================== */
 function generateIcon(size) {
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
 
-  // Background gradient
   const grad = ctx.createLinearGradient(0, 0, size, size);
   grad.addColorStop(0, '#6c5ce7');
   grad.addColorStop(1, '#00d2ff');
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, size, size);
 
-  // Letter "N"
   ctx.fillStyle = '#ffffff';
   ctx.font = `bold ${size * 0.55}px Segoe UI, sans-serif`;
   ctx.textAlign = 'center';
@@ -566,7 +628,6 @@ function generateIcon(size) {
 const icon192 = generateIcon(192);
 const icon512 = generateIcon(512);
 
-/* Build manifest object */
 const manifest = {
   name: 'Nova — Advanced Website',
   short_name: 'Nova',
@@ -583,18 +644,14 @@ const manifest = {
   ]
 };
 
-/* Convert manifest object to a Blob URL and attach to <link rel="manifest"> */
 const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-const manifestURL = URL.createObjectURL(manifestBlob);
-document.getElementById('manifestLink').setAttribute('href', manifestURL);
+document.getElementById('manifestLink').setAttribute('href', URL.createObjectURL(manifestBlob));
 
-/* Apple touch icon (for iOS home screen) */
 const appleIcon = document.createElement('link');
 appleIcon.rel = 'apple-touch-icon';
 appleIcon.href = icon192;
 document.head.appendChild(appleIcon);
 
-/* Favicon */
 const favicon = document.createElement('link');
 favicon.rel = 'icon';
 favicon.type = 'image/png';
@@ -602,8 +659,7 @@ favicon.href = icon192;
 document.head.appendChild(favicon);
 
 /* =====================================================
-   8. SERVICE WORKER — INLINE VIA BLOB URL
-   (Caches page for offline use — true PWA behavior)
+   9. INLINE SERVICE WORKER
 ===================================================== */
 const swCode = `
   const CACHE_NAME = 'nova-pwa-v1';
@@ -637,16 +693,14 @@ const swCode = `
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     const swBlob = new Blob([swCode], { type: 'application/javascript' });
-    const swURL = URL.createObjectURL(swBlob);
-
-    navigator.serviceWorker.register(swURL, { scope: './' })
-      .then(() => console.log('✅ PWA Service Worker registered (inline).'))
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob), { scope: './' })
+      .then(() => console.log('✅ PWA Service Worker registered.'))
       .catch((err) => console.log('SW registration failed:', err));
   });
 }
 
 /* =====================================================
-   9. PWA INSTALL PROMPT
+   10. PWA INSTALL PROMPT
 ===================================================== */
 const installBtn = document.getElementById('installBtn');
 let deferredPrompt = null;
@@ -660,15 +714,14 @@ window.addEventListener('beforeinstallprompt', (e) => {
 installBtn.addEventListener('click', async () => {
   if (!deferredPrompt) return;
   deferredPrompt.prompt();
-  const { outcome } = await deferredPrompt.userChoice;
-  console.log('Install outcome:', outcome);
+  await deferredPrompt.userChoice;
   deferredPrompt = null;
   installBtn.classList.remove('show');
 });
 
 window.addEventListener('appinstalled', () => {
   installBtn.classList.remove('show');
-  console.log('✅ Nova app installed successfully!');
+  console.log('✅ Nova app installed!');
 });
 </script>
 </body>
