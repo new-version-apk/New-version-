@@ -239,6 +239,50 @@
     50%      { box-shadow: 0 0 0 8px rgba(0,230,118,0); }
   }
 
+  /* ---------- NEW: EARNINGS TABLE (in pricing section) ---------- */
+  .earnings-table-wrap {
+    max-width: 900px;
+    margin: 50px auto 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 26px 24px;
+    box-shadow: var(--shadow);
+  }
+  .earnings-table-wrap h3 {
+    font-size: 1.05rem;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .earnings-table-wrap h3 i { font-size: 1.15rem; }
+  .earnings-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .9rem;
+  }
+  .earnings-table th,
+  .earnings-table td {
+    padding: 12px 10px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .earnings-table th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: .82rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+  }
+  .earnings-table td:first-child { text-align: left; font-weight: 600; }
+  .earnings-table tr:last-child td { border-bottom: none; }
+  .earnings-table .profit { color: #00e676; font-weight: 700; }
+  .earnings-table .total { color: #00d2ff; font-weight: 800; }
+  .earnings-table .plan-name {
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .earnings-table .plan-name i { font-size: .9rem; }
+
+  /* ---------- WITHDRAW ---------- */
   .withdraw-box {
     max-width: 620px; margin: 0 auto;
     background: var(--card); border: 1px solid var(--border);
@@ -274,6 +318,24 @@
   .withdraw-actions {
     display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
   }
+  .withdraw-status {
+    margin: 24px auto 0;
+    max-width: 520px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(0,230,118,.12), rgba(0,210,255,.12));
+    border: 1px solid rgba(0,230,118,.4);
+    display: flex; align-items: flex-start; gap: 12px;
+    text-align: left;
+    font-size: .88rem;
+    color: var(--muted);
+  }
+  .withdraw-status i {
+    color: #00e676; font-size: 1.15rem;
+    margin-top: 2px; flex-shrink: 0;
+  }
+  .withdraw-status strong { color: #00e676; display: block; margin-bottom: 4px; font-size: .95rem; }
+  .withdraw-status span { color: var(--text); }
 
   .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .quote { font-size: .95rem; color: var(--muted); margin-bottom: 18px; font-style: italic; }
@@ -380,6 +442,11 @@
     .qr-section { padding: 30px 20px; }
     .withdraw-number { font-size: 1.15rem; padding: 12px 18px; }
     .guide-box { padding: 22px 18px; }
+    .withdraw-status { padding: 14px; }
+    .earnings-table-wrap { padding: 20px 14px; }
+    .earnings-table { font-size: .8rem; }
+    .earnings-table th, .earnings-table td { padding: 10px 6px; }
+    .earnings-table-wrap h3 { font-size: .95rem; }
   }
 </style>
 </head>
@@ -476,6 +543,7 @@
   </div>
 </section>
 
+<!-- ================= PRICING ================= -->
 <section id="pricing">
   <div class="container">
     <div class="section-head reveal">
@@ -548,21 +616,61 @@
         <button class="btn btn-ghost">Choose Business</button>
       </div>
     </div>
+
+    <!-- ================= EARNINGS TABLE (NEW) ================= -->
+    <div class="earnings-table-wrap reveal">
+      <h3><i class="fa-solid fa-coins"></i> Earnings Overview — Plan ke hisaab se</h3>
+      <table class="earnings-table">
+        <thead>
+          <tr>
+            <th>Plan</th>
+            <th>Monthly Price</th>
+            <th>Monthly Profit</th>
+            <th>6 Months</th>
+            <th>12 Months</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="plan-name"><i class="fa-solid fa-seedling"></i> Starter</span></td>
+            <td>Rs 500</td>
+            <td class="profit">Rs 2,500</td>
+            <td class="total">Rs 15,000</td>
+            <td class="total">Rs 30,000</td>
+          </tr>
+          <tr>
+            <td><span class="plan-name"><i class="fa-solid fa-rocket"></i> Pro</span></td>
+            <td>Rs 5,320</td>
+            <td class="profit">Rs 25,000</td>
+            <td class="total">Rs 1,50,000</td>
+            <td class="total">Rs 3,00,000</td>
+          </tr>
+          <tr>
+            <td><span class="plan-name"><i class="fa-solid fa-briefcase"></i> Business</span></td>
+            <td>Rs 13,720</td>
+            <td class="profit">Rs 65,000</td>
+            <td class="total">Rs 3,90,000</td>
+            <td class="total">Rs 7,80,000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
+<!-- ================= WITHDRAWAL ================= -->
 <section id="withdraw">
   <div class="container">
     <div class="section-head reveal">
       <span class="badge"><i class="fa-solid fa-money-bill-transfer"></i> Withdrawal</span>
       <h2>Withdraw Your Earnings</h2>
-      <p>Apni earnings withdraw karne ke liye neeche diye number par WhatsApp karein — aapko turant SMS confirmation milegi.</p>
+      <p>Apni earnings withdraw karne ke liye neeche diye number par WhatsApp karein — approval ke baad aapko SMS confirmation milegi.</p>
     </div>
 
     <div class="info-note reveal">
       <i class="fa-solid fa-lightbulb"></i>
       <div>
-        <strong>Withdrawal kya hai?</strong> Jab aapka monthly profit Rs 500 ya us se zyada ho jaye, aap usko apne bank account / Easypaisa / JazzCash mein withdraw kar sakte hain.
+        <strong>Withdrawal kya hai?</strong> Jab aapka monthly profit <strong>Rs 500 ya us se zyada</strong> ho jaye, aap usko apne bank account / Easypaisa / JazzCash mein withdraw kar sakte hain.
       </div>
     </div>
 
@@ -570,8 +678,8 @@
       <h3><i class="fa-solid fa-circle-info"></i> Withdrawal ka tareeqa — 3 Simple Steps</h3>
       <ol class="guide-steps">
         <li><span class="step-num">1</span><div><strong>WhatsApp button dabayein</strong> Neeche "Withdraw via WhatsApp" button par click karein.</div></li>
-        <li><span class="step-num">2</span><div><strong>Message bhejein</strong> WhatsApp open hoga — apna naam, amount aur account number likh kar bhejein.</div></li>
-        <li><span class="step-num">3</span><div><strong>SMS confirmation</strong> Aapki request process hone par aapko SMS notification aa jayegi.</div></li>
+        <li><span class="step-num">2</span><div><strong>Message bhejein</strong> WhatsApp open hoga — apna naam, amount aur account number likh kar <strong>0349 2434803</strong> par bhejein.</div></li>
+        <li><span class="step-num">3</span><div><strong>Approval + SMS confirmation</strong> Aapki request approve hone ke baad aapko <strong>SMS notification</strong> aa jayegi.</div></li>
       </ol>
     </div>
 
@@ -582,8 +690,8 @@
         0349 2434803
       </div>
       <p class="withdraw-note">
-        Withdrawal request bhejne ke liye is number par WhatsApp karein ya SMS karein.
-        Aapki request process hone par aapko SMS notification aa jayegi.
+        Withdrawal request sirf is number par bhejein — WhatsApp ya SMS ke zariye.
+        Request approve hone ke baad aapko SMS confirmation milegi.
       </p>
       <div class="withdraw-actions">
         <button class="btn btn-primary" id="withdrawWhatsAppBtn">
@@ -594,6 +702,14 @@
         </a>
       </div>
       <div class="form-msg" id="withdrawMsg"></div>
+
+      <div class="withdraw-status">
+        <i class="fa-solid fa-circle-check"></i>
+        <div>
+          <strong>Approval Process</strong>
+          <span>Aapki withdrawal request <strong>0349 2434803</strong> par receive hone ke baad verify ki jayegi. Approve hone par aapko <strong>SMS confirmation</strong> aa jayegi aur amount aapke account mein transfer kar diya jayega.</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -856,7 +972,7 @@ favicon.rel = 'icon'; favicon.type = 'image/png'; favicon.href = icon192;
 document.head.appendChild(favicon);
 
 const swCode = `
-  const CACHE_NAME = 'nova-pwa-v8';
+  const CACHE_NAME = 'nova-pwa-v10';
   const urlsToCache = ['./', './index.html'];
   self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)));
