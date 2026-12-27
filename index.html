@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nova — Advanced Single Page Website</title>
+
+<!-- PWA Meta Tags -->
+<meta name="theme-color" content="#6c5ce7" />
+<meta name="description" content="Nova — Advanced single page website with PWA support" />
+<link rel="manifest" id="manifestLink" />
+
+<!-- Font Awesome 6 (CDN) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+<style>
+  /* ---------- RESET & VARIABLES ---------- */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0b0f19;
+    --bg-soft: #111827;
+    --card: #161d2b;
+    --text: #e5e7eb;
+    --muted: #9ca3af;
+    --primary: #6c5ce7;
+    --primary-2: #00d2ff;
+    --border: #24304a;
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0,0,0,.35);
+  }
+  html.light {
+    --bg: #f7f8fc;
+    --bg-soft: #ffffff;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --shadow: 0 10px 30px rgba(15,23,42,.08);
+  }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    transition: background .3s, color .3s;
+    overflow-x: hidden;
+  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  button { font-family: inherit; cursor: pointer; border: none; }
+
+  /* ---------- LAYOUT ---------- */
+  .container { width: min(1150px, 92%); margin-inline: auto; }
+  section { padding: 90px 0; }
+  .section-head { text-align: center; max-width: 650px; margin: 0 auto 55px; }
+  .section-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin-bottom: 12px; }
+  .section-head p { color: var(--muted); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(108,92,231,.15); color: var(--primary);
+    font-size: .8rem; font-weight: 600; margin-bottom: 14px;
+  }
+
+  /* ---------- NAVBAR ---------- */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; }
+  .logo span {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    display: grid; place-items: center; color: #fff; font-size: 1rem;
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a { font-size: .95rem; color: var(--muted); transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .icon-btn {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--text); font-size: 1.1rem; display: grid; place-items: center;
+    transition: transform .2s;
+  }
+  .icon-btn:hover { transform: translateY(-2px); }
+  .btn {
+    padding: 11px 22px; border-radius: 12px; font-weight: 600; font-size: .9rem;
+    transition: transform .2s, box-shadow .2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; box-shadow: 0 8px 20px rgba(108,92,231,.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(108,92,231,.5); }
+  .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .menu-toggle { display: none; }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    position: relative; padding: 110px 0 80px; text-align: center;
+    overflow: hidden;
+  }
+  .hero::before, .hero::after {
+    content: ''; position: absolute; border-radius: 50%; filter: blur(90px);
+    opacity: .35; z-index: -1;
+  }
+  .hero::before {
+    width: 420px; height: 420px; background: var(--primary);
+    top: -120px; left: -100px;
+  }
+  .hero::after {
+    width: 380px; height: 380px; background: var(--primary-2);
+    bottom: -140px; right: -80px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 4rem); line-height: 1.15;
+    margin-bottom: 18px; letter-spacing: -.02em;
+  }
+  .hero h1 .grad {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .hero p { color: var(--muted); max-width: 600px; margin: 0 auto 34px; font-size: 1.05rem; }
+  .hero-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .hero-stats {
+    display: flex; gap: 50px; justify-content: center; margin-top: 70px;
+    flex-wrap: wrap;
+  }
+  .hero-stats div { text-align: center; }
+  .hero-stats strong { display: block; font-size: 1.9rem; }
+  .hero-stats small { color: var(--muted); font-size: .85rem; }
+
+  /* ---------- FEATURES ---------- */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+    box-shadow: var(--shadow);
+    transition: transform .25s, border-color .25s;
+  }
+  .card:hover { transform: translateY(-6px); border-color: var(--primary); }
+  .card .ico {
+    width: 50px; height: 50px; border-radius: 14px; display: grid; place-items: center;
+    font-size: 1.4rem; margin-bottom: 18px;
+    background: rgba(108,92,231,.15); color: var(--primary);
+  }
+  .card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .card p { color: var(--muted); font-size: .92rem; }
+
+  /* ---------- PRICING ---------- */
+  .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+  .price-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px; text-align: center;
+    box-shadow: var(--shadow); display: flex; flex-direction: column;
+    transition: transform .25s, border-color .25s;
+  }
+  .price-card:hover { transform: translateY(-6px); }
+  .price-card.featured {
+    border-color: var(--primary);
+    background: linear-gradient(180deg, rgba(108,92,231,.12), var(--card));
+    position: relative;
+  }
+  .price-card.featured::before {
+    content: 'MOST POPULAR'; position: absolute; top: -12px; left: 50%;
+    transform: translateX(-50%); background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; font-size: .7rem; font-weight: 700; padding: 5px 14px; border-radius: 999px;
+  }
+  .price-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+  .price-card .amount { font-size: 2.4rem; font-weight: 800; margin: 14px 0 4px; }
+  .price-card .amount span { font-size: .95rem; color: var(--muted); font-weight: 500; }
+  .price-card ul { list-style: none; margin: 22px 0; text-align: left; flex: 1; }
+  .price-card li { padding: 8px 0; color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
+  .price-card li i { color: var(--primary); font-size: .8rem; }
+
+  /* ---------- TESTIMONIALS ---------- */
+  .testimonials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .quote { font-size: .95rem; color: var(--muted); margin-bottom: 18px; font-style: italic; }
+  .person { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    display: grid; place-items: center; color: #fff; font-weight: 700;
+  }
+  .person strong { display: block; font-size: .92rem; }
+  .person small { color: var(--muted); font-size: .78rem; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-wrap {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; padding: 40px; box-shadow: var(--shadow);
+  }
+  .contact-info h3 { font-size: 1.5rem; margin-bottom: 12px; }
+  .contact-info p { color: var(--muted); margin-bottom: 24px; }
+  .contact-info ul { list-style: none; }
+  .contact-info li { margin-bottom: 12px; color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
+  .contact-info li i { color: var(--primary); }
+  .contact-info li strong { color: var(--text); }
+  form { display: flex; flex-direction: column; gap: 14px; }
+  input, textarea {
+    width: 100%; padding: 13px 15px; border-radius: 12px;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text); font-family: inherit; font-size: .92rem;
+    outline: none; transition: border-color .2s;
+  }
+  input:focus, textarea:focus { border-color: var(--primary); }
+  textarea { resize: vertical; min-height: 110px; }
+  .form-msg { font-size: .85rem; color: var(--primary); min-height: 20px; }
+
+  /* ---------- FOOTER ---------- */
+  footer {
+    border-top: 1px solid var(--border); padding: 30px 0;
+    text-align: center; color: var(--muted); font-size: .85rem;
+  }
+
+  /* ---------- REVEAL ANIMATION ---------- */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  /* ---------- PWA INSTALL BUTTON ---------- */
+  #installBtn {
+    display: none;
+    position: fixed; bottom: 22px; right: 22px; z-index: 999;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff; padding: 13px 20px; border-radius: 14px;
+    font-weight: 600; font-size: .9rem;
+    box-shadow: 0 10px 28px rgba(108,92,231,.5);
+    align-items: center; gap: 10px;
+    animation: pulse 2s infinite;
+  }
+  #installBtn.show { display: inline-flex; }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px) {
+    .grid-3, .pricing, .testimonials, .contact-wrap { grid-template-columns: 1fr; }
+    .contact-wrap { padding: 26px; }
+    .menu-toggle { display: grid; place-items: center; }
+    .nav-links {
+      position: absolute; top: 70px; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 0;
+      background: var(--bg-soft); border-bottom: 1px solid var(--border);
+      padding: 10px 5%;
+      max-height: 0; overflow: hidden; transition: max-height .3s;
+    }
+    .nav-links.open { max-height: 300px; }
+    .nav-links a { padding: 12px 0; width: 100%; }
+    .nav-actions .btn-primary { display: none; }
+    .hero-stats { gap: 30px; }
+    #installBtn { bottom: 14px; right: 14px; padding: 11px 16px; font-size: .82rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo"><span><i class="fa-solid fa-bolt"></i></span> Nova</a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+      <button class="menu-toggle icon-btn" id="menuBtn" title="Menu"><i class="fa-solid fa-bars"></i></button>
+      <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Get Started</a>
+    </div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container">
+    <span class="badge"><i class="fa-solid fa-rocket"></i> Advanced • Fast • Responsive</span>
+    <h1>Build your <span class="grad">next big idea</span><br>in minutes, not months</h1>
+    <p>Ek professional, high-level aur simple website — jise har user bina confusion ke use kar sakta hai. Sab kuch ready hai: design, animations aur interactivity.</p>
+    <div class="hero-btns">
+      <a href="#pricing" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start Free Trial</a>
+      <a href="#features" class="btn btn-ghost">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="hero-stats">
+      <div><strong>12K+</strong><small>Happy Users</small></div>
+      <div><strong>99.9%</strong><small>Uptime</small></div>
+      <div><strong>4.9<i class="fa-solid fa-star" style="font-size:.9rem;color:#facc15"></i></strong><small>Avg Rating</small></div>
+      <div><strong>24/7</strong><small>Support</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="badge"><i class="fa-solid fa-layer-group"></i> Features</span>
+      <h2>Sab kuch jo aapko chahiye</h2>
+      <p>Simple, powerful aur fast — yeh website har device par perfect chalti hai.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="ico"><i class="fa-solid fa-gauge-high"></i></div>
+        <h3>Ultra Fast</h3>
+        <p>Optimized code, lazy animations aur smooth performance — har page instant load hota hai.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><i class="fa-solid fa-mobile-screen-button"></i></div>
+        <h3>Fully Responsive</h3>
+        <p>Mobile, tablet aur desktop — har screen par layout perfect adjust hota hai.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><i class="fa-solid fa-circle-half-stroke"></i></div>
+        <h3>Dark / Light Mode</h3>
+        <p>Ek click mein theme change karein. Aapki choice browser mein save rehti hai.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><i class="fa-solid fa-palette"></i></div>
+        <h3>Modern Design</h3>
+        <p>Clean gradients, glassmorphism aur smooth micro-interactions ke saath.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Secure & Clean</h3>
+        <p>No external dependencies, no trackers — sirf pure HTML, CSS aur JS.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><i class="fa-solid fa-puzzle-piece"></i></div>
+        <h3>Easy to Customize</h3>
+        <p>Sab colors variables mein hain — ek jagah change karein, poori site update.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="badge"><i class="fa-solid fa-tags"></i> Pricing</span>
+      <h2>Simple & Transparent Plans</h2>
+      <p>Koi hidden charges nahi. Apna plan chunein aur turant shuru karein.</p>
+    </div>
+    <div class="pricing">
+      <div class="price-card reveal">
+        <h3>Starter</h3>
+        <div class="amount">$0<span>/month</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> 1 Project</li>
+          <li><i class="fa-solid fa-check"></i> Basic Analytics</li>
+          <li><i class="fa-solid fa-check"></i> Community Support</li>
+        </ul>
+        <button class="btn btn-ghost">Choose Starter</button>
+      </div>
+      <div class="price-card featured reveal">
+        <h3>Pro</h3>
+        <div class="amount">$19<span>/month</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Unlimited Projects</li>
+          <li><i class="fa-solid fa-check"></i> Advanced Analytics</li>
+          <li><i class="fa-solid fa-check"></i> Priority Support</li>
+          <li><i class="fa-solid fa-check"></i> Custom Domain</li>
+        </ul>
+        <button class="btn btn-primary">Choose Pro</button>
+      </div>
+      <div class="price-card reveal">
+        <h3>Business</h3>
+        <div class="amount">$49<span>/month</span></div>
+        <ul>
+          <li><i class="fa-solid fa-check"></i> Everything in Pro</li>
+          <li><i class="fa-solid fa-check"></i> Team Collaboration</li>
+          <li><i class="fa-solid fa-check"></i> Dedicated Manager</li>
+          <li><i class="fa-solid fa-check"></i> API Access</li>
+        </ul>
+        <button class="btn btn-ghost">Choose Business</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="badge"><i class="fa-solid fa-comments"></i> Reviews</span>
+      <h2>Log kya kehte hain</h2>
+      <p>Real users, real results.</p>
+    </div>
+    <div class="testimonials">
+      <div class="card reveal">
+        <p class="quote">"Bohot simple aur professional website hai. Main ne 10 minute mein apna project live kar diya!"</p>
+        <div class="person">
+          <div class="avatar">A</div>
+          <div><strong>Ali Raza</strong><small>Web Developer</small></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <p class="quote">"Design aur speed dono outstanding hain. Mobile par bhi bilkul perfect dikhta hai."</p>
+        <div class="person">
+          <div class="avatar">S</div>
+          <div><strong>Sara Khan</strong><small>Designer</small></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <p class="quote">"Dark mode aur smooth animations ne mujhe impress kar diya. Highly recommended!"</p>
+        <div class="person">
+          <div class="avatar">M</div>
+          <div><strong>Muhammad Usman</strong><small>Entrepreneur</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrap reveal">
+      <div class="contact-info">
+        <h3>Get in Touch</h3>
+        <p>Koi sawal ya project idea hai? Form fill karein, hum 24 hours mein reply karenge.</p>
+        <ul>
+          <li><i class="fa-solid fa-envelope"></i> <strong>Email:</strong> hello@nova.com</li>
+          <li><i class="fa-solid fa-phone"></i> <strong>Phone:</strong> +92 300 1234567</li>
+          <li><i class="fa-solid fa-location-dot"></i> <strong>Location:</strong> Lahore, Pakistan</li>
+        </ul>
+      </div>
+      <form id="contactForm">
+        <input type="text" placeholder="Your Name" required />
+        <input type="email" placeholder="Your Email" required />
+        <textarea placeholder="Your Message..." required></textarea>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    © 2025 Nova — Built with pure HTML, CSS & JS. <i class="fa-solid fa-heart" style="color:#ef4444"></i>
+  </div>
+</footer>
+
+<!-- ================= PWA INSTALL BUTTON ================= -->
+<button id="installBtn"><i class="fa-solid fa-download"></i> Install App</button>
+
+<script>
+/* =====================================================
+   1. THEME TOGGLE
+===================================================== */
+const themeBtn = document.getElementById('themeBtn');
+const saved = localStorage.getItem('theme');
+if (saved === 'light') {
+  document.documentElement.classList.add('light');
+  themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+}
+themeBtn.addEventListener('click', () => {
+  document.documentElement.classList.toggle('light');
+  const isLight = document.documentElement.classList.contains('light');
+  themeBtn.innerHTML = isLight ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  localStorage.setItem('theme', isLight ? 'light' : 'dark');
+});
+
+/* =====================================================
+   2. MOBILE MENU
+===================================================== */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => navLinks.classList.remove('open'))
+);
+
+/* =====================================================
+   3. SCROLL REVEAL ANIMATION
+===================================================== */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* =====================================================
+   4. CONTACT FORM
+===================================================== */
+const form = document.getElementById('contactForm');
+const formMsg = document.getElementById('formMsg');
+
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  formMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message send ho gaya! Hum jald reply karenge.';
+  form.reset();
+  setTimeout(() => (formMsg.textContent = ''), 4000);
+});
+
+/* =====================================================
+   5. SMOOTH SCROLL
+===================================================== */
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', (e) => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* =====================================================
+   6. NAVBAR SHADOW ON SCROLL
+===================================================== */
+const header = document.querySelector('header');
+window.addEventListener('scroll', () => {
+  header.style.boxShadow = window.scrollY > 20 ? '0 6px 25px rgba(0,0,0,.25)' : 'none';
+});
+
+/* =====================================================
+   7. PWA — INLINE MANIFEST + ICON (SINGLE FILE)
+===================================================== */
+/* Generate a 512x512 PNG icon dynamically using Canvas
+   and convert it to a data URL — no external file needed */
+function generateIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Background gradient
+  const grad = ctx.createLinearGradient(0, 0, size, size);
+  grad.addColorStop(0, '#6c5ce7');
+  grad.addColorStop(1, '#00d2ff');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, size, size);
+
+  // Letter "N"
+  ctx.fillStyle = '#ffffff';
+  ctx.font = `bold ${size * 0.55}px Segoe UI, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('N', size / 2, size / 2 + size * 0.02);
+
+  return canvas.toDataURL('image/png');
+}
+
+const icon192 = generateIcon(192);
+const icon512 = generateIcon(512);
+
+/* Build manifest object */
+const manifest = {
+  name: 'Nova — Advanced Website',
+  short_name: 'Nova',
+  description: 'Advanced single page website with PWA support',
+  start_url: '.',
+  display: 'standalone',
+  background_color: '#0b0f19',
+  theme_color: '#6c5ce7',
+  orientation: 'portrait',
+  icons: [
+    { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+  ]
+};
+
+/* Convert manifest object to a Blob URL and attach to <link rel="manifest"> */
+const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+const manifestURL = URL.createObjectURL(manifestBlob);
+document.getElementById('manifestLink').setAttribute('href', manifestURL);
+
+/* Apple touch icon (for iOS home screen) */
+const appleIcon = document.createElement('link');
+appleIcon.rel = 'apple-touch-icon';
+appleIcon.href = icon192;
+document.head.appendChild(appleIcon);
+
+/* Favicon */
+const favicon = document.createElement('link');
+favicon.rel = 'icon';
+favicon.type = 'image/png';
+favicon.href = icon192;
+document.head.appendChild(favicon);
+
+/* =====================================================
+   8. SERVICE WORKER — INLINE VIA BLOB URL
+   (Caches page for offline use — true PWA behavior)
+===================================================== */
+const swCode = `
+  const CACHE_NAME = 'nova-pwa-v1';
+  const urlsToCache = ['./', './index.html'];
+
+  self.addEventListener('install', (event) => {
+    event.waitUntil(
+      caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache))
+    );
+    self.skipWaiting();
+  });
+
+  self.addEventListener('activate', (event) => {
+    event.waitUntil(
+      caches.keys().then((keys) =>
+        Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
+      )
+    );
+    self.clients.claim();
+  });
+
+  self.addEventListener('fetch', (event) => {
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        return cached || fetch(event.request).catch(() => caches.match('./'));
+      })
+    );
+  });
+`;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+    const swURL = URL.createObjectURL(swBlob);
+
+    navigator.serviceWorker.register(swURL, { scope: './' })
+      .then(() => console.log('✅ PWA Service Worker registered (inline).'))
+      .catch((err) => console.log('SW registration failed:', err));
+  });
+}
+
+/* =====================================================
+   9. PWA INSTALL PROMPT
+===================================================== */
+const installBtn = document.getElementById('installBtn');
+let deferredPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.add('show');
+});
+
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log('Install outcome:', outcome);
+  deferredPrompt = null;
+  installBtn.classList.remove('show');
+});
+
+window.addEventListener('appinstalled', () => {
+  installBtn.classList.remove('show');
+  console.log('✅ Nova app installed successfully!');
+});
+</script>
+</body>
+</html>
