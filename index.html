@@ -103,7 +103,7 @@
   .nav-links { display: flex; gap: 20px; align-items: center; }
   .nav-links a { font-size: .9rem; color: var(--muted); transition: color .2s; }
   .nav-links a:hover { color: var(--text); }
-  .nav-actions { display: flex; gap: 12px; align-items: center; }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
   .icon-btn {
     width: 40px; height: 40px; border-radius: 12px;
     background: var(--card); border: 1px solid var(--border);
@@ -122,7 +122,41 @@
   }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 26px rgba(108,92,231,.5); }
   .btn-ghost { background: transparent; border: 1px solid var(--border); color: var(--text); }
+  .btn-google {
+    background: #fff; color: #1f2937; border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  }
+  .btn-google:hover { transform: translateY(-2px); box-shadow: 0 6px 18px rgba(0,0,0,.15); }
+  .btn-google i { color: #ea4335; }
   .menu-toggle { display: none; }
+
+  /* ---------- USER CHIP (navbar) ---------- */
+  .user-chip {
+    display: none;
+    align-items: center; gap: 10px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    font-size: .85rem;
+    max-width: 180px;
+  }
+  .user-chip.show { display: inline-flex; }
+  .user-chip .avatar-mini {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    display: grid; place-items: center; color: #fff; font-weight: 700;
+    font-size: .8rem; flex-shrink: 0;
+  }
+  .user-chip .name {
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-weight: 600; color: var(--text);
+  }
+  .user-chip .logout-btn {
+    background: transparent; color: var(--muted);
+    font-size: .85rem; padding: 2px 4px;
+  }
+  .user-chip .logout-btn:hover { color: #ef4444; }
 
   .hero { position: relative; padding: 110px 0 80px; text-align: center; overflow: hidden; }
   .hero::before, .hero::after {
@@ -221,7 +255,6 @@
   .price-card li { padding: 8px 0; color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
   .price-card li i { font-size: .8rem; }
 
-  /* ---------- MONTHLY PROFIT BADGE ---------- */
   .profit-badge {
     display: inline-flex; align-items: center; gap: 8px;
     margin: 6px auto 10px; padding: 8px 16px;
@@ -239,50 +272,99 @@
     50%      { box-shadow: 0 0 0 8px rgba(0,230,118,0); }
   }
 
-  /* ---------- NEW: EARNINGS TABLE (in pricing section) ---------- */
   .earnings-table-wrap {
-    max-width: 900px;
-    margin: 50px auto 0;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 26px 24px;
+    max-width: 900px; margin: 50px auto 0;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; padding: 26px 24px;
     box-shadow: var(--shadow);
   }
   .earnings-table-wrap h3 {
-    font-size: 1.05rem;
-    margin-bottom: 18px;
+    font-size: 1.05rem; margin-bottom: 18px;
     display: flex; align-items: center; gap: 10px;
   }
   .earnings-table-wrap h3 i { font-size: 1.15rem; }
-  .earnings-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: .9rem;
-  }
-  .earnings-table th,
-  .earnings-table td {
-    padding: 12px 10px;
-    text-align: center;
+  .earnings-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  .earnings-table th, .earnings-table td {
+    padding: 12px 10px; text-align: center;
     border-bottom: 1px solid var(--border);
   }
   .earnings-table th {
-    color: var(--muted);
-    font-weight: 600;
-    font-size: .82rem;
-    text-transform: uppercase;
-    letter-spacing: .5px;
+    color: var(--muted); font-weight: 600;
+    font-size: .82rem; text-transform: uppercase; letter-spacing: .5px;
   }
   .earnings-table td:first-child { text-align: left; font-weight: 600; }
   .earnings-table tr:last-child td { border-bottom: none; }
   .earnings-table .profit { color: #00e676; font-weight: 700; }
   .earnings-table .total { color: #00d2ff; font-weight: 800; }
-  .earnings-table .plan-name {
-    display: inline-flex; align-items: center; gap: 8px;
-  }
+  .earnings-table .plan-name { display: inline-flex; align-items: center; gap: 8px; }
   .earnings-table .plan-name i { font-size: .9rem; }
 
-  /* ---------- WITHDRAW ---------- */
+  /* ---------- LOGIN SECTION ---------- */
+  .login-box {
+    max-width: 520px; margin: 0 auto;
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 22px; padding: 36px 32px;
+    box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .login-box::before {
+    content: ''; position: absolute; inset: -2px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-2), #00e676, var(--primary));
+    background-size: 300% 300%; z-index: -1; opacity: .35;
+    filter: blur(14px); animation: withdrawGlow 6s ease infinite;
+  }
+  @keyframes withdrawGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  .login-tabs {
+    display: flex; gap: 6px; padding: 5px;
+    background: var(--bg-soft);
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+  .login-tab {
+    flex: 1; padding: 10px 12px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .88rem; font-weight: 600;
+    transition: all .2s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .login-tab.active {
+    background: linear-gradient(135deg, var(--primary), var(--primary-2));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(108,92,231,.35);
+  }
+  .login-tab i { font-size: .9rem; }
+  .login-form { display: flex; flex-direction: column; gap: 14px; }
+  .login-form input {
+    width: 100%; padding: 13px 15px; border-radius: 12px;
+    background: var(--bg-soft); border: 1px solid var(--border);
+    color: var(--text); font-family: inherit; font-size: .92rem;
+    outline: none; transition: border-color .2s;
+  }
+  .login-form input:focus { border-color: var(--primary); }
+  .login-form .login-btn { width: 100%; justify-content: center; padding: 14px; }
+  .login-form .divider {
+    display: flex; align-items: center; gap: 12px;
+    color: var(--muted); font-size: .8rem; margin: 6px 0;
+  }
+  .login-form .divider::before,
+  .login-form .divider::after {
+    content: ''; flex: 1; height: 1px;
+    background: var(--border);
+  }
+  .login-form .btn-google { width: 100%; justify-content: center; padding: 13px; }
+  .login-msg {
+    font-size: .85rem; min-height: 20px;
+    color: var(--primary); text-align: center;
+  }
+  .login-msg.error { color: #ef4444; }
+  .login-msg.success { color: #00e676; }
+
   .withdraw-box {
     max-width: 620px; margin: 0 auto;
     background: var(--card); border: 1px solid var(--border);
@@ -296,10 +378,6 @@
     background: linear-gradient(135deg, var(--primary), var(--primary-2), #00e676, var(--primary));
     background-size: 300% 300%; z-index: -1; opacity: .35;
     filter: blur(14px); animation: withdrawGlow 6s ease infinite;
-  }
-  @keyframes withdrawGlow {
-    0%, 100% { background-position: 0% 50%; }
-    50%      { background-position: 100% 50%; }
   }
   .withdraw-number {
     display: inline-flex; align-items: center; gap: 10px;
@@ -315,20 +393,14 @@
     color: var(--muted); font-size: .92rem;
     margin-bottom: 24px; max-width: 460px; margin-inline: auto;
   }
-  .withdraw-actions {
-    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
-  }
+  .withdraw-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
   .withdraw-status {
-    margin: 24px auto 0;
-    max-width: 520px;
-    padding: 16px 18px;
-    border-radius: 14px;
+    margin: 24px auto 0; max-width: 520px;
+    padding: 16px 18px; border-radius: 14px;
     background: linear-gradient(135deg, rgba(0,230,118,.12), rgba(0,210,255,.12));
     border: 1px solid rgba(0,230,118,.4);
     display: flex; align-items: flex-start; gap: 12px;
-    text-align: left;
-    font-size: .88rem;
-    color: var(--muted);
+    text-align: left; font-size: .88rem; color: var(--muted);
   }
   .withdraw-status i {
     color: #00e676; font-size: 1.15rem;
@@ -436,6 +508,7 @@
     .nav-links.open { max-height: 500px; }
     .nav-links a { padding: 12px 0; width: 100%; }
     .nav-actions .btn-primary { display: none; }
+    .nav-actions .user-chip { max-width: 120px; }
     .hero-stats { gap: 30px; }
     #installBtn { bottom: 14px; right: 14px; padding: 11px 16px; font-size: .82rem; }
     .qr-box { width: 230px; height: 230px; }
@@ -447,6 +520,7 @@
     .earnings-table { font-size: .8rem; }
     .earnings-table th, .earnings-table td { padding: 10px 6px; }
     .earnings-table-wrap h3 { font-size: .95rem; }
+    .login-box { padding: 28px 20px; }
   }
 </style>
 </head>
@@ -459,14 +533,25 @@
       <a href="#qr">QR</a>
       <a href="#features">Features</a>
       <a href="#pricing">Pricing</a>
+      <a href="#login">Login</a>
       <a href="#withdraw">Withdraw</a>
-      <a href="#testimonials">Reviews</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
       <button class="menu-toggle icon-btn" id="menuBtn" title="Menu"><i class="fa-solid fa-bars"></i></button>
-      <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-rocket"></i> Get Started</a>
+      <!-- User chip (shown when logged in) -->
+      <div class="user-chip" id="userChip">
+        <div class="avatar-mini" id="userAvatar">U</div>
+        <span class="name" id="userName">User</span>
+        <button class="logout-btn" id="logoutBtn" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+      <!-- Login button (shown when NOT logged in) -->
+      <a href="#login" class="btn btn-primary" id="navLoginBtn">
+        <i class="fa-solid fa-right-to-bracket"></i> Login
+      </a>
     </div>
   </div>
 </header>
@@ -617,7 +702,6 @@
       </div>
     </div>
 
-    <!-- ================= EARNINGS TABLE (NEW) ================= -->
     <div class="earnings-table-wrap reveal">
       <h3><i class="fa-solid fa-coins"></i> Earnings Overview — Plan ke hisaab se</h3>
       <table class="earnings-table">
@@ -654,6 +738,70 @@
           </tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOGIN SECTION (NEW) ================= -->
+<section id="login">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="badge"><i class="fa-solid fa-right-to-bracket"></i> Login</span>
+      <h2>Login to Your Account</h2>
+      <p>Gmail (email) ya Phone Number se login karein — 2 second mein ready!</p>
+    </div>
+
+    <div class="info-note reveal">
+      <i class="fa-solid fa-lightbulb"></i>
+      <div>
+        <strong>Login kya karta hai?</strong> Login karne ke baad aapki details browser mein save ho jati hain — aapka naam navbar mein dikhega aur aapki earnings, plan aur withdrawal history aapko yaad rahegi.
+      </div>
+    </div>
+
+    <div class="guide-box reveal">
+      <h3><i class="fa-solid fa-circle-info"></i> Login ka tareeqa — 3 Simple Steps</h3>
+      <ol class="guide-steps">
+        <li><span class="step-num">1</span><div><strong>Method choose karein</strong> Neeche "Gmail" ya "Phone" tab par click karein.</div></li>
+        <li><span class="step-num">2</span><div><strong>Details enter karein</strong> Apna Gmail address ya phone number likhein.</div></li>
+        <li><span class="step-num">3</span><div><strong>Login button dabayein</strong> Aap turant login ho jayenge — aapka naam navbar mein dikhega.</div></li>
+      </ol>
+    </div>
+
+    <div class="login-box reveal">
+      <div class="login-tabs">
+        <button class="login-tab active" id="tabGmail">
+          <i class="fa-brands fa-google"></i> Gmail
+        </button>
+        <button class="login-tab" id="tabPhone">
+          <i class="fa-solid fa-phone"></i> Phone
+        </button>
+      </div>
+
+      <!-- Gmail login form -->
+      <form class="login-form" id="gmailForm">
+        <input type="email" id="gmailInput" placeholder="yourname@gmail.com" required autocomplete="email" />
+        <button type="submit" class="btn btn-primary login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Login with Gmail
+        </button>
+        <div class="divider">OR</div>
+        <button type="button" class="btn btn-google" id="googleQuickBtn">
+          <i class="fa-brands fa-google"></i> Continue with Google
+        </button>
+      </form>
+
+      <!-- Phone login form -->
+      <form class="login-form" id="phoneForm" style="display:none;">
+        <input type="tel" id="phoneInput" placeholder="03XX-XXXXXXX" required autocomplete="tel" />
+        <button type="submit" class="btn btn-primary login-btn">
+          <i class="fa-solid fa-right-to-bracket"></i> Login with Phone
+        </button>
+        <div class="divider">OR</div>
+        <button type="button" class="btn btn-google" id="phoneQuickBtn">
+          <i class="fa-solid fa-comment-sms"></i> Send OTP (Demo)
+        </button>
+      </form>
+
+      <div class="login-msg" id="loginMsg"></div>
     </div>
   </div>
 </section>
@@ -759,19 +907,16 @@
 <button id="installBtn"><i class="fa-solid fa-download"></i> Install App</button>
 
 <script>
-/* ZOOM DISABLE — SIRF ZOOM BLOCK, SCROLL FREE */
+/* ZOOM DISABLE */
 document.addEventListener('touchmove', (e) => {
   if (e.touches.length > 1) e.preventDefault();
 }, { passive: false });
-
 ['gesturestart','gesturechange','gestureend'].forEach(ev =>
   document.addEventListener(ev, e => e.preventDefault())
 );
-
 document.addEventListener('wheel', (e) => {
   if (e.ctrlKey) e.preventDefault();
 }, { passive: false });
-
 document.addEventListener('keydown', (e) => {
   if ((e.ctrlKey || e.metaKey) && ['+','-','=','0'].includes(e.key)) {
     e.preventDefault();
@@ -847,10 +992,146 @@ document.getElementById('chooseProBtn').addEventListener('click', () => {
   window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
 });
 
+/* =====================================================
+   LOGIN / SIGNUP (Gmail + Phone)
+===================================================== */
+const loginMsg = document.getElementById('loginMsg');
+const tabGmail = document.getElementById('tabGmail');
+const tabPhone = document.getElementById('tabPhone');
+const gmailForm = document.getElementById('gmailForm');
+const phoneForm = document.getElementById('phoneForm');
+const userChip = document.getElementById('userChip');
+const userName = document.getElementById('userName');
+const userAvatar = document.getElementById('userAvatar');
+const navLoginBtn = document.getElementById('navLoginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+
+/* Tab switching */
+tabGmail.addEventListener('click', () => {
+  tabGmail.classList.add('active');
+  tabPhone.classList.remove('active');
+  gmailForm.style.display = 'flex';
+  phoneForm.style.display = 'none';
+  loginMsg.textContent = '';
+});
+tabPhone.addEventListener('click', () => {
+  tabPhone.classList.add('active');
+  tabGmail.classList.remove('active');
+  phoneForm.style.display = 'flex';
+  gmailForm.style.display = 'none';
+  loginMsg.textContent = '';
+});
+
+/* Save user */
+function saveUser(user) {
+  localStorage.setItem('novaUser', JSON.stringify(user));
+  applyUserUI();
+}
+function applyUserUI() {
+  const raw = localStorage.getItem('novaUser');
+  if (!raw) {
+    userChip.classList.remove('show');
+    navLoginBtn.style.display = 'inline-flex';
+    return;
+  }
+  try {
+    const user = JSON.parse(raw);
+    const display = user.name || user.email || user.phone || 'User';
+    userName.textContent = display;
+    userAvatar.textContent = display.charAt(0).toUpperCase();
+    userChip.classList.add('show');
+    navLoginBtn.style.display = 'none';
+  } catch {
+    userChip.classList.remove('show');
+    navLoginBtn.style.display = 'inline-flex';
+  }
+}
+
+/* Gmail login */
+gmailForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const email = document.getElementById('gmailInput').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    loginMsg.className = 'login-msg error';
+    loginMsg.textContent = 'Sahi Gmail address likhein (e.g. name@gmail.com)';
+    return;
+  }
+  const name = email.split('@')[0];
+  saveUser({ type: 'gmail', email, name });
+  loginMsg.className = 'login-msg success';
+  loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + name;
+  gmailForm.reset();
+  setTimeout(() => {
+    loginMsg.textContent = '';
+    document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+  }, 1800);
+});
+
+/* Phone login */
+phoneForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const phone = document.getElementById('phoneInput').value.trim();
+  const cleaned = phone.replace(/[^0-9]/g, '');
+  if (cleaned.length < 10) {
+    loginMsg.className = 'login-msg error';
+    loginMsg.textContent = 'Sahi phone number likhein (e.g. 03001234567)';
+    return;
+  }
+  saveUser({ type: 'phone', phone: cleaned, name: phone });
+  loginMsg.className = 'login-msg success';
+  loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + phone;
+  phoneForm.reset();
+  setTimeout(() => {
+    loginMsg.textContent = '';
+    document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+  }, 1800);
+});
+
+/* Google quick button (demo) */
+document.getElementById('googleQuickBtn').addEventListener('click', () => {
+  const demo = prompt('Apna Gmail address likhein:');
+  if (demo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(demo)) {
+    const name = demo.split('@')[0];
+    saveUser({ type: 'gmail', email: demo, name });
+    loginMsg.className = 'login-msg success';
+    loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + name;
+    setTimeout(() => {
+      loginMsg.textContent = '';
+      document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+    }, 1800);
+  }
+});
+
+/* Phone quick button (demo OTP) */
+document.getElementById('phoneQuickBtn').addEventListener('click', () => {
+  const ph = prompt('Apna phone number likhein:');
+  if (ph && ph.replace(/[^0-9]/g, '').length >= 10) {
+    const cleaned = ph.replace(/[^0-9]/g, '');
+    saveUser({ type: 'phone', phone: cleaned, name: ph });
+    loginMsg.className = 'login-msg success';
+    loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + ph;
+    setTimeout(() => {
+      loginMsg.textContent = '';
+      document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+    }, 1800);
+  }
+});
+
+/* Logout */
+logoutBtn.addEventListener('click', () => {
+  localStorage.removeItem('novaUser');
+  applyUserUI();
+  loginMsg.className = 'login-msg success';
+  loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Logout ho gaya!';
+  setTimeout(() => (loginMsg.textContent = ''), 3000);
+});
+
+/* Apply user UI on page load */
+applyUserUI();
+
 /* WITHDRAWAL → WHATSAPP + SMS */
 const withdrawalNumber = '923492434803';
 const withdrawalMsg = document.getElementById('withdrawMsg');
-
 document.getElementById('withdrawWhatsAppBtn').addEventListener('click', () => {
   const message = encodeURIComponent(
     'Assalam-o-Alaikum! Main Nova se apni earnings withdraw karna chahta hoon. Please details bhejein.'
@@ -859,7 +1140,6 @@ document.getElementById('withdrawWhatsAppBtn').addEventListener('click', () => {
   withdrawalMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> WhatsApp open ho raha hai — message bhejein!';
   setTimeout(() => (withdrawalMsg.textContent = ''), 4000);
 });
-
 document.getElementById('withdrawSmsBtn').addEventListener('click', () => {
   withdrawalMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> SMS app open ho raha hai — send karein!';
   setTimeout(() => (withdrawMsg.textContent = ''), 4000);
@@ -879,33 +1159,23 @@ function fallbackQR() {
   img.onload = () => { qrBox.innerHTML = ''; qrBox.appendChild(img); };
   img.onerror = () => { qrMsg.textContent = 'QR load nahi hua — internet check karein.'; };
 }
-
 function generateQR() {
   if (typeof QRCode !== 'undefined' && QRCode.toCanvas) {
-    QRCode.toCanvas(
-      document.createElement('canvas'),
-      WEBSITE_URL,
+    QRCode.toCanvas(document.createElement('canvas'), WEBSITE_URL,
       { width: 500, margin: 1, color: { dark: '#0b0f19', light: '#ffffff' }, errorCorrectionLevel: 'H' },
       (err, canvas) => {
         if (err) { fallbackQR(); return; }
-        qrBox.innerHTML = '';
-        qrBox.appendChild(canvas);
-      }
-    );
-  } else {
-    fallbackQR();
-  }
+        qrBox.innerHTML = ''; qrBox.appendChild(canvas);
+      });
+  } else { fallbackQR(); }
 }
-
 (function loadQR() {
   const s = document.createElement('script');
   s.src = 'https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js';
   s.onload = () => generateQR();
   s.onerror = () => fallbackQR();
   document.head.appendChild(s);
-  setTimeout(() => {
-    if (qrBox.querySelector('.qr-loading')) generateQR();
-  }, 1500);
+  setTimeout(() => { if (qrBox.querySelector('.qr-loading')) generateQR(); }, 1500);
 })();
 
 document.getElementById('downloadQrBtn').addEventListener('click', () => {
@@ -913,23 +1183,16 @@ document.getElementById('downloadQrBtn').addEventListener('click', () => {
   if (!el) return;
   const link = document.createElement('a');
   link.download = 'nova-qr-code.png';
-  if (el.tagName === 'CANVAS') {
-    link.href = el.toDataURL('image/png');
-    link.click();
-  } else {
-    window.open(el.src, '_blank');
-  }
+  if (el.tagName === 'CANVAS') { link.href = el.toDataURL('image/png'); link.click(); }
+  else { window.open(el.src, '_blank'); }
   qrMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> QR download ho gaya!';
   setTimeout(() => (qrMsg.textContent = ''), 3000);
 });
-
 document.getElementById('copyUrlBtn').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(WEBSITE_URL);
     qrMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> URL copy ho gaya!';
-  } catch {
-    qrMsg.textContent = 'Copy nahi hua.';
-  }
+  } catch { qrMsg.textContent = 'Copy nahi hua.'; }
   setTimeout(() => (qrMsg.textContent = ''), 3000);
 });
 
@@ -939,8 +1202,7 @@ function generateIcon(size) {
   canvas.width = size; canvas.height = size;
   const ctx = canvas.getContext('2d');
   const grad = ctx.createLinearGradient(0, 0, size, size);
-  grad.addColorStop(0, '#6c5ce7');
-  grad.addColorStop(1, '#00d2ff');
+  grad.addColorStop(0, '#6c5ce7'); grad.addColorStop(1, '#00d2ff');
   ctx.fillStyle = grad; ctx.fillRect(0, 0, size, size);
   ctx.fillStyle = '#ffffff';
   ctx.font = `bold ${size * 0.55}px Segoe UI, sans-serif`;
@@ -972,7 +1234,7 @@ favicon.rel = 'icon'; favicon.type = 'image/png'; favicon.href = icon192;
 document.head.appendChild(favicon);
 
 const swCode = `
-  const CACHE_NAME = 'nova-pwa-v10';
+  const CACHE_NAME = 'nova-pwa-v11';
   const urlsToCache = ['./', './index.html'];
   self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)));
