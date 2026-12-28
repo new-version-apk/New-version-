@@ -100,7 +100,7 @@
     background: linear-gradient(135deg, var(--primary), var(--primary-2));
     display: grid; place-items: center; color: #fff; font-size: 1rem;
   }
-  .nav-links { display: flex; gap: 20px; align-items: center; }
+  .nav-links { display: flex; gap: 18px; align-items: center; }
   .nav-links a { font-size: .9rem; color: var(--muted); transition: color .2s; }
   .nav-links a:hover { color: var(--text); }
   .nav-actions { display: flex; gap: 10px; align-items: center; }
@@ -130,7 +130,6 @@
   .btn-google i { color: #ea4335; }
   .menu-toggle { display: none; }
 
-  /* ---------- USER CHIP (navbar) ---------- */
   .user-chip {
     display: none;
     align-items: center; gap: 10px;
@@ -233,7 +232,7 @@
   .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
   .price-card {
     background: var(--card); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 32px; text-align: center;
+    border-radius: var(--radius); padding: 32px 26px; text-align: center;
     box-shadow: var(--shadow); display: flex; flex-direction: column;
     transition: transform .25s, border-color .25s;
   }
@@ -254,6 +253,38 @@
   .price-card ul { list-style: none; margin: 22px 0; text-align: left; flex: 1; }
   .price-card li { padding: 8px 0; color: var(--muted); font-size: .92rem; display: flex; align-items: center; gap: 10px; }
   .price-card li i { font-size: .8rem; }
+
+  /* ---------- CHOOSE OPTIONS (2 BUTTONS) ---------- */
+  .choose-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .choose-option {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: .78rem;
+    font-weight: 600;
+    transition: all .2s;
+    text-align: center;
+    line-height: 1.2;
+  }
+  .choose-option i { font-size: 1.25rem; }
+  .choose-option:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary);
+    background: rgba(108,92,231,.15);
+  }
+  .choose-option.wa { color: #25d366; border-color: rgba(37,211,102,.4); }
+  .choose-option.wa:hover { background: rgba(37,211,102,.12); border-color: #25d366; }
+  .choose-option.sms { color: var(--primary-2); border-color: rgba(0,210,255,.4); }
+  .choose-option.sms:hover { background: rgba(0,210,255,.12); border-color: var(--primary-2); }
 
   .profit-badge {
     display: inline-flex; align-items: center; gap: 8px;
@@ -299,7 +330,7 @@
   .earnings-table .plan-name { display: inline-flex; align-items: center; gap: 8px; }
   .earnings-table .plan-name i { font-size: .9rem; }
 
-  /* ---------- LOGIN SECTION ---------- */
+  /* ---------- LOGIN (FIXED) ---------- */
   .login-box {
     max-width: 520px; margin: 0 auto;
     background: var(--card); border: 1px solid var(--border);
@@ -325,45 +356,56 @@
     margin-bottom: 22px;
   }
   .login-tab {
-    flex: 1; padding: 10px 12px;
+    flex: 1; padding: 12px 14px;
     border-radius: 10px;
     background: transparent;
     color: var(--muted);
-    font-size: .88rem; font-weight: 600;
+    font-size: .9rem; font-weight: 600;
     transition: all .2s;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer;
   }
   .login-tab.active {
     background: linear-gradient(135deg, var(--primary), var(--primary-2));
     color: #fff;
     box-shadow: 0 4px 12px rgba(108,92,231,.35);
   }
-  .login-tab i { font-size: .9rem; }
+  .login-tab i { font-size: .95rem; }
   .login-form { display: flex; flex-direction: column; gap: 14px; }
   .login-form input {
-    width: 100%; padding: 13px 15px; border-radius: 12px;
+    width: 100%; padding: 14px 16px; border-radius: 12px;
     background: var(--bg-soft); border: 1px solid var(--border);
-    color: var(--text); font-family: inherit; font-size: .92rem;
+    color: var(--text); font-family: inherit; font-size: .95rem;
     outline: none; transition: border-color .2s;
+    -webkit-user-select: text; user-select: text;
   }
-  .login-form input:focus { border-color: var(--primary); }
-  .login-form .login-btn { width: 100%; justify-content: center; padding: 14px; }
+  .login-form input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(108,92,231,.15); }
+  .login-form .login-btn {
+    width: 100%; justify-content: center; padding: 14px;
+    font-size: .95rem;
+  }
   .login-form .divider {
     display: flex; align-items: center; gap: 12px;
-    color: var(--muted); font-size: .8rem; margin: 6px 0;
+    color: var(--muted); font-size: .8rem; margin: 4px 0;
   }
   .login-form .divider::before,
   .login-form .divider::after {
     content: ''; flex: 1; height: 1px;
     background: var(--border);
   }
-  .login-form .btn-google { width: 100%; justify-content: center; padding: 13px; }
+  .login-form .btn-google { width: 100%; justify-content: center; padding: 13px; font-size: .92rem; }
   .login-msg {
-    font-size: .85rem; min-height: 20px;
+    font-size: .9rem; min-height: 22px;
     color: var(--primary); text-align: center;
+    margin-top: 16px;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: all .3s;
   }
-  .login-msg.error { color: #ef4444; }
-  .login-msg.success { color: #00e676; }
+  .login-msg:empty { padding: 0; }
+  .login-msg.error { color: #ef4444; background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.35); }
+  .login-msg.success { color: #00e676; background: rgba(0,230,118,.1); border: 1px solid rgba(0,230,118,.35); }
 
   .withdraw-box {
     max-width: 620px; margin: 0 auto;
@@ -436,6 +478,7 @@
     background: var(--bg-soft); border: 1px solid var(--border);
     color: var(--text); font-family: inherit; font-size: .92rem;
     outline: none; transition: border-color .2s;
+    -webkit-user-select: text; user-select: text;
   }
   input:focus, textarea:focus { border-color: var(--primary); }
   textarea { resize: vertical; min-height: 110px; }
@@ -521,6 +564,7 @@
     .earnings-table th, .earnings-table td { padding: 10px 6px; }
     .earnings-table-wrap h3 { font-size: .95rem; }
     .login-box { padding: 28px 20px; }
+    .choose-option { padding: 10px 6px; font-size: .72rem; }
   }
 </style>
 </head>
@@ -540,7 +584,6 @@
     <div class="nav-actions">
       <button class="icon-btn" id="themeBtn" title="Toggle theme"><i class="fa-solid fa-moon"></i></button>
       <button class="menu-toggle icon-btn" id="menuBtn" title="Menu"><i class="fa-solid fa-bars"></i></button>
-      <!-- User chip (shown when logged in) -->
       <div class="user-chip" id="userChip">
         <div class="avatar-mini" id="userAvatar">U</div>
         <span class="name" id="userName">User</span>
@@ -548,7 +591,6 @@
           <i class="fa-solid fa-right-from-bracket"></i>
         </button>
       </div>
-      <!-- Login button (shown when NOT logged in) -->
       <a href="#login" class="btn btn-primary" id="navLoginBtn">
         <i class="fa-solid fa-right-to-bracket"></i> Login
       </a>
@@ -581,14 +623,12 @@
       <h2>Scan & Open Website</h2>
       <p>Mobile camera se QR scan karein — website turant open ho jayegi.</p>
     </div>
-
     <div class="info-note reveal">
       <i class="fa-solid fa-lightbulb"></i>
       <div>
         <strong>Yeh kya hai?</strong> Yeh QR code aapki website ka link hai. Koi bhi isko scan karke direct website open kar sakta hai — bina link type kiye.
       </div>
     </div>
-
     <div class="guide-box reveal">
       <h3><i class="fa-solid fa-circle-info"></i> QR kaise use karein — 3 Simple Steps</h3>
       <ol class="guide-steps">
@@ -597,7 +637,6 @@
         <li><span class="step-num">3</span><div><strong>Website open ho jayegi</strong> Aapki website turant browser mein khul jayegi.</div></li>
       </ol>
     </div>
-
     <div class="qr-section reveal">
       <div class="qr-box" id="qrBox"><div class="qr-loading">QR loading...</div></div>
       <div class="qr-url" id="qrUrl">https://new-version-apk.github.io/New-version-/</div>
@@ -634,26 +673,25 @@
     <div class="section-head reveal">
       <span class="badge"><i class="fa-solid fa-tags"></i> Pricing</span>
       <h2>Simple & Transparent Plans</h2>
-      <p>Koi hidden charges nahi — sab prices Pakistani Rupees (PKR) mein.</p>
+      <p>Koi hidden charges nahi — sab prices Pakistani Rupees (PKR) mein. Har plan ke saath 2 options: WhatsApp aur SMS.</p>
     </div>
-
     <div class="info-note reveal">
       <i class="fa-solid fa-lightbulb"></i>
       <div>
-        <strong>Plan kaise choose karein?</strong> Agar aap sirf 1 project kar rahe hain → Starter. Unlimited projects + priority support chahiye → Pro. Team ke saath kaam karna hai → Business.
+        <strong>Plan kaise choose karein?</strong> Starter = 1 project, Pro = unlimited + priority, Business = team + API. Har plan ke neeche 2 buttons hain — <strong>WhatsApp, SMS</strong>. Apni pasand se contact karein.
       </div>
     </div>
-
     <div class="guide-box reveal">
       <h3><i class="fa-solid fa-circle-info"></i> Plan lene ka tareeqa — 3 Simple Steps</h3>
       <ol class="guide-steps">
-        <li><span class="step-num">1</span><div><strong>Plan choose karein</strong> Apni zaroorat ke hisaab se Starter, Pro ya Business select karein.</div></li>
-        <li><span class="step-num">2</span><div><strong>WhatsApp par message karein</strong> "Choose Pro" button dabayein — WhatsApp open hoga, message bhejein.</div></li>
-        <li><span class="step-num">3</span><div><strong>Payment karein</strong> Payment ke baad aapko plan activate ho jayega aur details bhej di jayengi.</div></li>
+        <li><span class="step-num">1</span><div><strong>Plan choose karein</strong> Starter, Pro ya Business — apni zaroorat ke hisaab se.</div></li>
+        <li><span class="step-num">2</span><div><strong>Contact method choose karein</strong> Neeche 2 buttons hain: <strong>WhatsApp</strong> ya <strong>SMS</strong> — jo aapko sahi lage.</div></li>
+        <li><span class="step-num">3</span><div><strong>Details bhejein</strong> Apna naam, plan name, aur payment ke baad aapko plan activate ho jayega.</div></li>
       </ol>
     </div>
 
     <div class="pricing">
+      <!-- STARTER -->
       <div class="price-card reveal">
         <h3>Starter</h3>
         <div class="amount">Rs 500<span>/month</span></div>
@@ -666,9 +704,17 @@
           <li><i class="fa-solid fa-check"></i> Basic Analytics</li>
           <li><i class="fa-solid fa-check"></i> Community Support</li>
         </ul>
-        <button class="btn btn-ghost">Choose Starter</button>
+        <div class="choose-options">
+          <button class="choose-option wa" onclick="choosePlan('Starter','500','whatsapp')">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </button>
+          <button class="choose-option sms" onclick="choosePlan('Starter','500','sms')">
+            <i class="fa-solid fa-comment-sms"></i> SMS
+          </button>
+        </div>
       </div>
 
+      <!-- PRO -->
       <div class="price-card featured reveal">
         <h3>Pro</h3>
         <div class="amount">Rs 5,320<span>/month</span></div>
@@ -682,9 +728,17 @@
           <li><i class="fa-solid fa-check"></i> Priority Support</li>
           <li><i class="fa-solid fa-check"></i> Custom Domain</li>
         </ul>
-        <button class="btn btn-primary" id="chooseProBtn"><i class="fa-brands fa-whatsapp"></i> Choose Pro</button>
+        <div class="choose-options">
+          <button class="choose-option wa" onclick="choosePlan('Pro','5,320','whatsapp')">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </button>
+          <button class="choose-option sms" onclick="choosePlan('Pro','5,320','sms')">
+            <i class="fa-solid fa-comment-sms"></i> SMS
+          </button>
+        </div>
       </div>
 
+      <!-- BUSINESS -->
       <div class="price-card reveal">
         <h3>Business</h3>
         <div class="amount">Rs 13,720<span>/month</span></div>
@@ -698,7 +752,14 @@
           <li><i class="fa-solid fa-check"></i> Dedicated Manager</li>
           <li><i class="fa-solid fa-check"></i> API Access</li>
         </ul>
-        <button class="btn btn-ghost">Choose Business</button>
+        <div class="choose-options">
+          <button class="choose-option wa" onclick="choosePlan('Business','13,720','whatsapp')">
+            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+          </button>
+          <button class="choose-option sms" onclick="choosePlan('Business','13,720','sms')">
+            <i class="fa-solid fa-comment-sms"></i> SMS
+          </button>
+        </div>
       </div>
     </div>
 
@@ -742,7 +803,7 @@
   </div>
 </section>
 
-<!-- ================= LOGIN SECTION (NEW) ================= -->
+<!-- ================= LOGIN (FIXED) ================= -->
 <section id="login">
   <div class="container">
     <div class="section-head reveal">
@@ -769,15 +830,14 @@
 
     <div class="login-box reveal">
       <div class="login-tabs">
-        <button class="login-tab active" id="tabGmail">
+        <button class="login-tab active" id="tabGmail" type="button">
           <i class="fa-brands fa-google"></i> Gmail
         </button>
-        <button class="login-tab" id="tabPhone">
+        <button class="login-tab" id="tabPhone" type="button">
           <i class="fa-solid fa-phone"></i> Phone
         </button>
       </div>
 
-      <!-- Gmail login form -->
       <form class="login-form" id="gmailForm">
         <input type="email" id="gmailInput" placeholder="yourname@gmail.com" required autocomplete="email" />
         <button type="submit" class="btn btn-primary login-btn">
@@ -789,7 +849,6 @@
         </button>
       </form>
 
-      <!-- Phone login form -->
       <form class="login-form" id="phoneForm" style="display:none;">
         <input type="tel" id="phoneInput" placeholder="03XX-XXXXXXX" required autocomplete="tel" />
         <button type="submit" class="btn btn-primary login-btn">
@@ -814,14 +873,12 @@
       <h2>Withdraw Your Earnings</h2>
       <p>Apni earnings withdraw karne ke liye neeche diye number par WhatsApp karein — approval ke baad aapko SMS confirmation milegi.</p>
     </div>
-
     <div class="info-note reveal">
       <i class="fa-solid fa-lightbulb"></i>
       <div>
         <strong>Withdrawal kya hai?</strong> Jab aapka monthly profit <strong>Rs 500 ya us se zyada</strong> ho jaye, aap usko apne bank account / Easypaisa / JazzCash mein withdraw kar sakte hain.
       </div>
     </div>
-
     <div class="guide-box reveal">
       <h3><i class="fa-solid fa-circle-info"></i> Withdrawal ka tareeqa — 3 Simple Steps</h3>
       <ol class="guide-steps">
@@ -830,7 +887,6 @@
         <li><span class="step-num">3</span><div><strong>Approval + SMS confirmation</strong> Aapki request approve hone ke baad aapko <strong>SMS notification</strong> aa jayegi.</div></li>
       </ol>
     </div>
-
     <div class="withdraw-box reveal">
       <span class="badge"><i class="fa-solid fa-phone"></i> Official Withdrawal Number</span>
       <div class="withdraw-number">
@@ -850,7 +906,6 @@
         </a>
       </div>
       <div class="form-msg" id="withdrawMsg"></div>
-
       <div class="withdraw-status">
         <i class="fa-solid fa-circle-check"></i>
         <div>
@@ -983,17 +1038,25 @@ window.addEventListener('scroll', () => {
   header.style.boxShadow = window.scrollY > 20 ? '0 6px 25px rgba(0,0,0,.25)' : 'none';
 });
 
-/* CHOOSE PRO → WHATSAPP */
-const whatsappNumber = '923492434803';
-document.getElementById('chooseProBtn').addEventListener('click', () => {
-  const message = encodeURIComponent(
-    'Assalam-o-Alaikum! Mujhe Nova Pro plan (Rs 5,320/month) choose karna hai. Please details bhejein.'
-  );
-  window.open(`https://wa.me/${whatsappNumber}?text=${message}`, '_blank');
-});
+/* =====================================================
+   CHOOSE PLAN — 2 OPTIONS: WhatsApp, SMS
+===================================================== */
+const PHONE_LOCAL = '03492434803';     // For SMS
+const PHONE_INTL  = '923492434803';    // For WhatsApp
+
+function choosePlan(planName, price, method) {
+  const message = `Assalam-o-Alaikum! Mujhe Nova ${planName} plan (Rs ${price}/month) choose karna hai. Please details bhejein.`;
+  const encoded = encodeURIComponent(message);
+
+  if (method === 'whatsapp') {
+    window.open(`https://wa.me/${PHONE_INTL}?text=${encoded}`, '_blank');
+  } else if (method === 'sms') {
+    window.location.href = `sms:${PHONE_LOCAL}?body=${encoded}`;
+  }
+}
 
 /* =====================================================
-   LOGIN / SIGNUP (Gmail + Phone)
+   LOGIN / SIGNUP — FIXED
 ===================================================== */
 const loginMsg = document.getElementById('loginMsg');
 const tabGmail = document.getElementById('tabGmail');
@@ -1012,6 +1075,7 @@ tabGmail.addEventListener('click', () => {
   tabPhone.classList.remove('active');
   gmailForm.style.display = 'flex';
   phoneForm.style.display = 'none';
+  loginMsg.className = 'login-msg';
   loginMsg.textContent = '';
 });
 tabPhone.addEventListener('click', () => {
@@ -1019,14 +1083,32 @@ tabPhone.addEventListener('click', () => {
   tabGmail.classList.remove('active');
   phoneForm.style.display = 'flex';
   gmailForm.style.display = 'none';
+  loginMsg.className = 'login-msg';
   loginMsg.textContent = '';
 });
 
-/* Save user */
-function saveUser(user) {
-  localStorage.setItem('novaUser', JSON.stringify(user));
-  applyUserUI();
+/* Show / hide message helper */
+function showLoginMsg(type, text) {
+  loginMsg.className = 'login-msg ' + type;
+  loginMsg.innerHTML = text;
 }
+function clearLoginMsg() {
+  loginMsg.className = 'login-msg';
+  loginMsg.textContent = '';
+}
+
+/* Save / apply user */
+function saveUser(user) {
+  try {
+    localStorage.setItem('novaUser', JSON.stringify(user));
+    applyUserUI();
+    return true;
+  } catch (e) {
+    console.error('localStorage failed:', e);
+    return false;
+  }
+}
+
 function applyUserUI() {
   const raw = localStorage.getItem('novaUser');
   if (!raw) {
@@ -1050,95 +1132,124 @@ function applyUserUI() {
 /* Gmail login */
 gmailForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  const email = document.getElementById('gmailInput').value.trim();
+  const input = document.getElementById('gmailInput');
+  const email = input.value.trim();
+  if (!email) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Pehle Gmail address likhein');
+    input.focus();
+    return;
+  }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    loginMsg.className = 'login-msg error';
-    loginMsg.textContent = 'Sahi Gmail address likhein (e.g. name@gmail.com)';
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Sahi Gmail address likhein (e.g. name@gmail.com)');
+    input.focus();
     return;
   }
   const name = email.split('@')[0];
-  saveUser({ type: 'gmail', email, name });
-  loginMsg.className = 'login-msg success';
-  loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + name;
+  const ok = saveUser({ type: 'gmail', email, name });
+  if (!ok) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Browser storage blocked hai');
+    return;
+  }
+  showLoginMsg('success', '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + name);
   gmailForm.reset();
   setTimeout(() => {
-    loginMsg.textContent = '';
+    clearLoginMsg();
     document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
-  }, 1800);
+  }, 2000);
 });
 
 /* Phone login */
 phoneForm.addEventListener('submit', (e) => {
   e.preventDefault();
-  const phone = document.getElementById('phoneInput').value.trim();
+  const input = document.getElementById('phoneInput');
+  const phone = input.value.trim();
   const cleaned = phone.replace(/[^0-9]/g, '');
-  if (cleaned.length < 10) {
-    loginMsg.className = 'login-msg error';
-    loginMsg.textContent = 'Sahi phone number likhein (e.g. 03001234567)';
+  if (!phone) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Pehle phone number likhein');
+    input.focus();
     return;
   }
-  saveUser({ type: 'phone', phone: cleaned, name: phone });
-  loginMsg.className = 'login-msg success';
-  loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + phone;
+  if (cleaned.length < 10) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Sahi phone number likhein (kam se kam 10 digits)');
+    input.focus();
+    return;
+  }
+  const ok = saveUser({ type: 'phone', phone: cleaned, name: phone });
+  if (!ok) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Browser storage blocked hai');
+    return;
+  }
+  showLoginMsg('success', '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + phone);
   phoneForm.reset();
   setTimeout(() => {
-    loginMsg.textContent = '';
+    clearLoginMsg();
     document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
-  }, 1800);
+  }, 2000);
 });
 
 /* Google quick button (demo) */
 document.getElementById('googleQuickBtn').addEventListener('click', () => {
-  const demo = prompt('Apna Gmail address likhein:');
-  if (demo && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(demo)) {
-    const name = demo.split('@')[0];
-    saveUser({ type: 'gmail', email: demo, name });
-    loginMsg.className = 'login-msg success';
-    loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + name;
-    setTimeout(() => {
-      loginMsg.textContent = '';
-      document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
-    }, 1800);
+  const demo = prompt('Apna Gmail address likhein (e.g. name@gmail.com):');
+  if (!demo) return;
+  const email = demo.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Sahi Gmail address likhein');
+    return;
   }
+  const name = email.split('@')[0];
+  const ok = saveUser({ type: 'gmail', email, name });
+  if (!ok) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Browser storage blocked hai');
+    return;
+  }
+  showLoginMsg('success', '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + name);
+  setTimeout(() => {
+    clearLoginMsg();
+    document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+  }, 2000);
 });
 
 /* Phone quick button (demo OTP) */
 document.getElementById('phoneQuickBtn').addEventListener('click', () => {
-  const ph = prompt('Apna phone number likhein:');
-  if (ph && ph.replace(/[^0-9]/g, '').length >= 10) {
-    const cleaned = ph.replace(/[^0-9]/g, '');
-    saveUser({ type: 'phone', phone: cleaned, name: ph });
-    loginMsg.className = 'login-msg success';
-    loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + ph;
-    setTimeout(() => {
-      loginMsg.textContent = '';
-      document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
-    }, 1800);
+  const ph = prompt('Apna phone number likhein (e.g. 03001234567):');
+  if (!ph) return;
+  const cleaned = ph.replace(/[^0-9]/g, '');
+  if (cleaned.length < 10) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Sahi phone number likhein');
+    return;
   }
+  const ok = saveUser({ type: 'phone', phone: cleaned, name: ph.trim() });
+  if (!ok) {
+    showLoginMsg('error', '<i class="fa-solid fa-triangle-exclamation"></i> Browser storage blocked hai');
+    return;
+  }
+  showLoginMsg('success', '<i class="fa-solid fa-circle-check"></i> Login ho gaya! Welcome ' + ph.trim());
+  setTimeout(() => {
+    clearLoginMsg();
+    document.getElementById('home').scrollIntoView({ behavior: 'smooth' });
+  }, 2000);
 });
 
 /* Logout */
 logoutBtn.addEventListener('click', () => {
   localStorage.removeItem('novaUser');
   applyUserUI();
-  loginMsg.className = 'login-msg success';
-  loginMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> Logout ho gaya!';
-  setTimeout(() => (loginMsg.textContent = ''), 3000);
+  showLoginMsg('success', '<i class="fa-solid fa-circle-check"></i> Logout ho gaya!');
+  setTimeout(clearLoginMsg, 3000);
 });
 
 /* Apply user UI on page load */
 applyUserUI();
 
 /* WITHDRAWAL → WHATSAPP + SMS */
-const withdrawalNumber = '923492434803';
 const withdrawalMsg = document.getElementById('withdrawMsg');
 document.getElementById('withdrawWhatsAppBtn').addEventListener('click', () => {
   const message = encodeURIComponent(
     'Assalam-o-Alaikum! Main Nova se apni earnings withdraw karna chahta hoon. Please details bhejein.'
   );
-  window.open(`https://wa.me/${withdrawalNumber}?text=${message}`, '_blank');
+  window.open(`https://wa.me/${PHONE_INTL}?text=${message}`, '_blank');
   withdrawalMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> WhatsApp open ho raha hai — message bhejein!';
-  setTimeout(() => (withdrawalMsg.textContent = ''), 4000);
+  setTimeout(() => (withdrawMsg.textContent = ''), 4000);
 });
 document.getElementById('withdrawSmsBtn').addEventListener('click', () => {
   withdrawalMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> SMS app open ho raha hai — send karein!';
@@ -1234,7 +1345,7 @@ favicon.rel = 'icon'; favicon.type = 'image/png'; favicon.href = icon192;
 document.head.appendChild(favicon);
 
 const swCode = `
-  const CACHE_NAME = 'nova-pwa-v11';
+  const CACHE_NAME = 'nova-pwa-v13';
   const urlsToCache = ['./', './index.html'];
   self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)));
