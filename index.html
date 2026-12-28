@@ -274,6 +274,7 @@
     transition: all .2s;
     text-align: center;
     line-height: 1.2;
+    cursor: pointer;
   }
   .choose-option i { font-size: 1.25rem; }
   .choose-option:hover {
@@ -330,7 +331,7 @@
   .earnings-table .plan-name { display: inline-flex; align-items: center; gap: 8px; }
   .earnings-table .plan-name i { font-size: .9rem; }
 
-  /* ---------- LOGIN (FIXED) ---------- */
+  /* ---------- LOGIN ---------- */
   .login-box {
     max-width: 520px; margin: 0 auto;
     background: var(--card); border: 1px solid var(--border);
@@ -705,10 +706,10 @@
           <li><i class="fa-solid fa-check"></i> Community Support</li>
         </ul>
         <div class="choose-options">
-          <button class="choose-option wa" onclick="choosePlan('Starter','500','whatsapp')">
+          <button class="choose-option wa" data-plan="Starter" data-price="500" data-method="whatsapp">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp
           </button>
-          <button class="choose-option sms" onclick="choosePlan('Starter','500','sms')">
+          <button class="choose-option sms" data-plan="Starter" data-price="500" data-method="sms">
             <i class="fa-solid fa-comment-sms"></i> SMS
           </button>
         </div>
@@ -729,10 +730,10 @@
           <li><i class="fa-solid fa-check"></i> Custom Domain</li>
         </ul>
         <div class="choose-options">
-          <button class="choose-option wa" onclick="choosePlan('Pro','5,320','whatsapp')">
+          <button class="choose-option wa" data-plan="Pro" data-price="5,320" data-method="whatsapp">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp
           </button>
-          <button class="choose-option sms" onclick="choosePlan('Pro','5,320','sms')">
+          <button class="choose-option sms" data-plan="Pro" data-price="5,320" data-method="sms">
             <i class="fa-solid fa-comment-sms"></i> SMS
           </button>
         </div>
@@ -753,10 +754,10 @@
           <li><i class="fa-solid fa-check"></i> API Access</li>
         </ul>
         <div class="choose-options">
-          <button class="choose-option wa" onclick="choosePlan('Business','13,720','whatsapp')">
+          <button class="choose-option wa" data-plan="Business" data-price="13,720" data-method="whatsapp">
             <i class="fa-brands fa-whatsapp"></i> WhatsApp
           </button>
-          <button class="choose-option sms" onclick="choosePlan('Business','13,720','sms')">
+          <button class="choose-option sms" data-plan="Business" data-price="13,720" data-method="sms">
             <i class="fa-solid fa-comment-sms"></i> SMS
           </button>
         </div>
@@ -803,7 +804,7 @@
   </div>
 </section>
 
-<!-- ================= LOGIN (FIXED) ================= -->
+<!-- ================= LOGIN ================= -->
 <section id="login">
   <div class="container">
     <div class="section-head reveal">
@@ -1039,24 +1040,40 @@ window.addEventListener('scroll', () => {
 });
 
 /* =====================================================
-   CHOOSE PLAN — 2 OPTIONS: WhatsApp, SMS
+   CHOOSE PLAN — GLOBAL FUNCTION (FIXED)
+   Ab Starter, Pro, Business — teeno 100% kaam karenge
 ===================================================== */
-const PHONE_LOCAL = '03492434803';     // For SMS
-const PHONE_INTL  = '923492434803';    // For WhatsApp
+window.PHONE_LOCAL = '03492434803';     // For SMS
+window.PHONE_INTL  = '923492434803';    // For WhatsApp
 
-function choosePlan(planName, price, method) {
+window.choosePlan = function(planName, price, method) {
   const message = `Assalam-o-Alaikum! Mujhe Nova ${planName} plan (Rs ${price}/month) choose karna hai. Please details bhejein.`;
   const encoded = encodeURIComponent(message);
 
   if (method === 'whatsapp') {
-    window.open(`https://wa.me/${PHONE_INTL}?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/${window.PHONE_INTL}?text=${encoded}`, '_blank');
   } else if (method === 'sms') {
-    window.location.href = `sms:${PHONE_LOCAL}?body=${encoded}`;
+    window.location.href = `sms:${window.PHONE_LOCAL}?body=${encoded}`;
   }
-}
+};
 
 /* =====================================================
-   LOGIN / SIGNUP — FIXED
+   ATTACH EVENT LISTENERS TO ALL .choose-option BUTTONS
+   (No inline onclick — pure JS binding)
+===================================================== */
+document.querySelectorAll('.choose-option').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    e.preventDefault();
+    const plan = btn.dataset.plan;
+    const price = btn.dataset.price;
+    const method = btn.dataset.method;
+    if (!plan || !method) return;
+    window.choosePlan(plan, price, method);
+  });
+});
+
+/* =====================================================
+   LOGIN / SIGNUP
 ===================================================== */
 const loginMsg = document.getElementById('loginMsg');
 const tabGmail = document.getElementById('tabGmail');
@@ -1069,7 +1086,6 @@ const userAvatar = document.getElementById('userAvatar');
 const navLoginBtn = document.getElementById('navLoginBtn');
 const logoutBtn = document.getElementById('logoutBtn');
 
-/* Tab switching */
 tabGmail.addEventListener('click', () => {
   tabGmail.classList.add('active');
   tabPhone.classList.remove('active');
@@ -1087,7 +1103,6 @@ tabPhone.addEventListener('click', () => {
   loginMsg.textContent = '';
 });
 
-/* Show / hide message helper */
 function showLoginMsg(type, text) {
   loginMsg.className = 'login-msg ' + type;
   loginMsg.innerHTML = text;
@@ -1097,7 +1112,6 @@ function clearLoginMsg() {
   loginMsg.textContent = '';
 }
 
-/* Save / apply user */
 function saveUser(user) {
   try {
     localStorage.setItem('novaUser', JSON.stringify(user));
@@ -1129,7 +1143,6 @@ function applyUserUI() {
   }
 }
 
-/* Gmail login */
 gmailForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const input = document.getElementById('gmailInput');
@@ -1158,7 +1171,6 @@ gmailForm.addEventListener('submit', (e) => {
   }, 2000);
 });
 
-/* Phone login */
 phoneForm.addEventListener('submit', (e) => {
   e.preventDefault();
   const input = document.getElementById('phoneInput');
@@ -1187,7 +1199,6 @@ phoneForm.addEventListener('submit', (e) => {
   }, 2000);
 });
 
-/* Google quick button (demo) */
 document.getElementById('googleQuickBtn').addEventListener('click', () => {
   const demo = prompt('Apna Gmail address likhein (e.g. name@gmail.com):');
   if (!demo) return;
@@ -1209,7 +1220,6 @@ document.getElementById('googleQuickBtn').addEventListener('click', () => {
   }, 2000);
 });
 
-/* Phone quick button (demo OTP) */
 document.getElementById('phoneQuickBtn').addEventListener('click', () => {
   const ph = prompt('Apna phone number likhein (e.g. 03001234567):');
   if (!ph) return;
@@ -1230,7 +1240,6 @@ document.getElementById('phoneQuickBtn').addEventListener('click', () => {
   }, 2000);
 });
 
-/* Logout */
 logoutBtn.addEventListener('click', () => {
   localStorage.removeItem('novaUser');
   applyUserUI();
@@ -1238,7 +1247,6 @@ logoutBtn.addEventListener('click', () => {
   setTimeout(clearLoginMsg, 3000);
 });
 
-/* Apply user UI on page load */
 applyUserUI();
 
 /* WITHDRAWAL → WHATSAPP + SMS */
@@ -1247,7 +1255,7 @@ document.getElementById('withdrawWhatsAppBtn').addEventListener('click', () => {
   const message = encodeURIComponent(
     'Assalam-o-Alaikum! Main Nova se apni earnings withdraw karna chahta hoon. Please details bhejein.'
   );
-  window.open(`https://wa.me/${PHONE_INTL}?text=${message}`, '_blank');
+  window.open(`https://wa.me/${window.PHONE_INTL}?text=${message}`, '_blank');
   withdrawalMsg.innerHTML = '<i class="fa-solid fa-circle-check"></i> WhatsApp open ho raha hai — message bhejein!';
   setTimeout(() => (withdrawMsg.textContent = ''), 4000);
 });
@@ -1345,7 +1353,7 @@ favicon.rel = 'icon'; favicon.type = 'image/png'; favicon.href = icon192;
 document.head.appendChild(favicon);
 
 const swCode = `
-  const CACHE_NAME = 'nova-pwa-v13';
+  const CACHE_NAME = 'nova-pwa-v14';
   const urlsToCache = ['./', './index.html'];
   self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(urlsToCache)));
